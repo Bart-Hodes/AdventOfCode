@@ -25,4 +25,22 @@ fn main() {
     }
 
     println!("Answer Part 1 {}", position);
+
+    let mut counters: [usize; 6] = [0; 6];
+
+    for character in contents.trim().chars() {
+        let num = map_char_to_num(character);
+        counters[num] += 1;
+    }
+
+    let mut answer = 6 * contents.trim().len();
+
+    for c in 1..6 {
+        if counters[c] > 0 {
+            answer -= 6 - c;
+            break;
+        }
+    }
+
+    println!("Answer Part 2 {}", answer);
 }
